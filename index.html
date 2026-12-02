@@ -2,6 +2,13 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MK4D9MRC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ECO UP · Auditoría ambiental, gestores de residuos y economía circular para empresas</title>
 <meta name="description" content="Ayudamos a las empresas a identificar riesgos ambientales, prevenir incumplimientos, reducir costos y fortalecer su desempeño ambiental.">
@@ -777,6 +784,14 @@ dialog[open]{animation:entra .25s ease}
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ICO = '<svg class="ico"><use href="#wa"/></svg>';
 
+  // Eventos para Google Tag Manager (sin nombre ni empresa: no se envían datos personales).
+  function evento(nombre, datos) {
+    var d = { event: nombre };
+    for (var k in datos) if (datos[k]) d[k] = datos[k];
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(d);
+  }
+
   /* ---------- Encuesta ---------- */
   var PREGUNTAS = [
     { id: "tipo", titulo: "¿Qué tipo de empresa es?", dos: true, ops: [
@@ -811,6 +826,7 @@ dialog[open]{animation:entra .25s ease}
     pos = 0; vista = "pregunta";
     pintar();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    evento("encuesta_abierta", { servicio: r.servicio });
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -821,9 +837,10 @@ dialog[open]{animation:entra .25s ease}
       cuenta.textContent = "Una opción mejor para ti";
       cuerpo.innerHTML = '<div class="paso"><h3 id="enc-titulo">Para negocios pequeños tenemos un software.</h3>' +
         '<p class="ayuda">Si eres microgenerador (peluquería, consultorio, veterinaria, spa…), nuestro software te guía paso a paso para cumplir la Resolución 591. Suele ser lo que necesitas.</p>' +
-        '<a class="btn btn-s" href="' + SITIO_SOFTWARE + '" target="_blank" rel="noopener">Conocer el software</a>' +
+        '<a class="btn btn-s" id="enc-software" href="' + SITIO_SOFTWARE + '" target="_blank" rel="noopener">Conocer el software</a>' +
         '<button type="button" class="btn btn-wa" id="enc-seguir">' + ICO + 'Prefiero hablar con un asesor</button></div>';
       $("#enc-seguir").onclick = function () { vista = "pregunta"; pos++; pintar(); };
+      $("#enc-software").onclick = function () { evento("clic_software", {}); };
       return;
     }
     if (pos < cola.length) {
@@ -875,6 +892,7 @@ dialog[open]{animation:entra .25s ease}
     r.empresa = $("#enc-empresa").value.trim();
     var url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje());
     window.open(url, "_blank", "noopener");
+    evento("lead_whatsapp", { tipo_empresa: r.tipo, tamano: r.tam, linea: r.linea, servicio: r.servicio, plazo: r.plazo });
     barra.style.width = "100%";
     cuenta.textContent = "Listo";
     atras.hidden = true;
@@ -888,6 +906,11 @@ dialog[open]{animation:entra .25s ease}
     pintar();
   };
   $("#enc-cerrar").onclick = function () { dlg.close(); };
+
+  // Clics en "Llamar" (botón del cierre y número del pie)
+  $$('a[href^="tel:"]').forEach(function (a) {
+    a.addEventListener("click", function () { evento("clic_llamar", {}); });
+  });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
   // Botón "Consultar" en cada servicio
