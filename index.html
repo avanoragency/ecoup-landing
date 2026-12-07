@@ -20,6 +20,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="img/logo-simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Precarga de la fuente de los títulos (latín, normal y cursiva) para que el título principal no espere. Si Google cambia la versión (v5), solo se pierde la precarga. -->
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js";</script>
 <style>
@@ -68,6 +71,12 @@ nav a{text-decoration:none;color:var(--gris);padding:6px 0;border-bottom:2px sol
 nav a:hover,nav a.activo{color:var(--tinta)}
 nav a.activo{border-bottom-color:var(--acento)}
 .cab .btn{padding:10px 18px;font-size:15px}
+.cab .tel-cab{display:none}
+.ico-tel{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nota-gestor{margin-top:20px;padding:14px 16px;border-left:3px solid var(--acento);background:rgba(200,85,61,.08);font-size:16px;line-height:1.45}
+.franja li b{font-weight:600}
+.franja li small{display:block;font-size:14.5px;font-weight:400;color:var(--gris);margin-top:2px}
+.mosaico figure:last-child{grid-column:span 2}
 
 /* Portada */
 .portada{padding:64px 0 60px}
@@ -365,6 +374,8 @@ dialog[open]{animation:entra .25s ease}
   .pasos{grid-template-columns:1fr 1fr}
   .cierre{padding:72px 0 96px}
   .cab .btn,.burbuja{display:none}
+  .cab .btn.tel-cab{display:inline-flex;padding:9px 14px;font-size:15px;gap:8px}
+  .franja ul{column-gap:20px}
   .barra-movil{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(243,240,232,.96);border-top:1px solid var(--linea)}
   .barra-movil .btn{width:100%}
   footer{padding-bottom:92px}
@@ -408,6 +419,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <button type="button" class="btn btn-wa" data-encuesta><svg class="ico"><use href="#wa"/></svg>WhatsApp</button>
+    <a class="btn btn-s tel-cab" href="tel:+573115095976" aria-label="Llamar a ECO UP al 311 509 5976"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
   </div>
   <div class="avance" id="avance"></div>
 </header>
@@ -417,11 +429,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="portada">
   <div class="ancho portada-g">
     <div>
-      <p class="mono">Consultoría ambiental para empresas</p>
-      <h1 class="serif">Evita multas, cierres y sobrecostos ambientales <em>antes</em> de que lleguen.</h1>
-      <p class="sub">Ayudamos a las empresas a identificar riesgos ambientales, prevenir incumplimientos, reducir costos y fortalecer su desempeño ambiental.</p>
+      <!-- El título, la frase y el botón cambian según el anuncio: ?l=iso, ?l=gestores o ?l=circular (ver VARIANTES en el script). -->
+      <p class="mono" id="p-ante">Consultoría ambiental para empresas</p>
+      <h1 class="serif" id="p-titulo">Evita multas, cierres y sobrecostos ambientales <em>antes</em> de que lleguen.</h1>
+      <p class="sub" id="p-sub">Ayudamos a las empresas a identificar riesgos ambientales, prevenir incumplimientos, reducir costos y fortalecer su desempeño ambiental.</p>
       <div class="acciones">
-        <button type="button" class="btn btn-wa btn-g late" data-encuesta><svg class="ico"><use href="#wa"/></svg>Revisar mi riesgo por WhatsApp</button>
+        <button type="button" class="btn btn-wa btn-g late" data-encuesta><svg class="ico"><use href="#wa"/></svg><span id="p-boton">Revisar mi riesgo por WhatsApp</span></button>
         <a class="btn btn-s" href="#selector">¿Por dónde empiezo?</a>
       </div>
       <ul class="garantias">
@@ -445,12 +458,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  /* ---------- Encabezado según el anuncio (?l=...) ----------
+     Cada grupo de anuncios de Google Ads lleva a ecoup.site/?l=<id>. Sin parámetro (o con uno desconocido)
+     se queda la versión general. "linea" deja marcada esa respuesta en la encuesta; "foto" es la imagen
+     de la portada con la que arranca (0 auditoría, 1 gestores, 2 economía circular). */
+  var VARIANTES = {
+    iso: {
+      ante: "ISO 14001 · Auditoría interna y preparación",
+      titulo: "Prepara tu empresa para la <em>ISO 14001</em> sin sorpresas en la auditoría.",
+      sub: "Hacemos la auditoría interna, el diagnóstico de brechas y el plan para cerrar hallazgos antes de que llegue el auditor de certificación.",
+      boton: "Preparar mi auditoría por WhatsApp",
+      linea: "Auditoría y cumplimiento ambiental", foto: 0
+    },
+    gestores: {
+      ante: "Auditoría a gestores de residuos peligrosos",
+      titulo: "¿Sabes qué hace tu gestor con tus <em>residuos peligrosos</em>?",
+      sub: "Tu responsabilidad no termina cuando los entregas. No recolectamos residuos: auditamos a tu gestor y verificamos la trazabilidad hasta el destino autorizado.",
+      boton: "Auditar a mi gestor por WhatsApp",
+      linea: "Auditoría a gestores de residuos", foto: 1
+    },
+    circular: {
+      ante: "Economía circular para empresas",
+      titulo: "Convierte tus residuos y excedentes en <em>ahorro</em>, no en costo.",
+      sub: "Antes de pagar por tratar o disponer un material, evaluamos si se puede aprovechar de forma técnica, legal y económicamente viable.",
+      boton: "Evaluar mis materiales por WhatsApp",
+      linea: "Economía circular y valorización", foto: 2
+    }
+  };
+  var V = { id: "general" };
+  try {
+    var pl = (new URLSearchParams(location.search).get("l") || "").toLowerCase();
+    if (VARIANTES[pl]) { V = VARIANTES[pl]; V.id = pl; }
+  } catch (e) {}
+  if (V.titulo) {
+    $("#p-ante").textContent = V.ante;
+    $("#p-titulo").innerHTML = V.titulo;
+    $("#p-sub").textContent = V.sub;
+    $("#p-boton").textContent = V.boton;
+  }
+  window.ecoV = V;
+})();
+</script>
 
 <div class="cinta" aria-hidden="true">
   <div class="cinta-m">
     <span>Identificar riesgos ambientales</span><span>Prevenir multas y sanciones</span><span>Reducir costos</span><span>Fortalecer el desempeño ambiental</span><span>Auditar a tu gestor de residuos</span><span>Aprovechar materiales y subproductos</span>
     <span>Identificar riesgos ambientales</span><span>Prevenir multas y sanciones</span><span>Reducir costos</span><span>Fortalecer el desempeño ambiental</span><span>Auditar a tu gestor de residuos</span><span>Aprovechar materiales y subproductos</span>
   </div>
+</div>
+
+<!-- CONFIANZA. Pendiente con ECO UP: cifras reales (años, empresas atendidas, profesionales) para sumar aquí. -->
+<div class="franja">
+  <div class="ancho"><ul>
+    <li><span>Independientes</span><b>No recolectamos residuos</b><small>Por eso podemos auditar a tu gestor sin conflicto de interés.</small></li>
+    <li><span>En sitio</span><b>Vamos a tu operación</b><small>Visitamos tu planta y capacitamos a tu equipo.</small></li>
+    <li><span>Por escrito</span><b>Siempre hay un entregable</b><small>Informe, matriz o plan de acción en cada servicio.</small></li>
+    <li><span>Directo</span><b>Te atiende un asesor</b><small>Por WhatsApp o al 311 509 5976, sin intermediarios.</small></li>
+  </ul></div>
 </div>
 
 <!-- RIESGO -->
@@ -568,6 +635,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="num">02</div>
       <h2 class="serif">Auditoría y evaluación de gestores de residuos</h2>
       <p class="promesa">Tu responsabilidad ambiental no termina cuando entregas los residuos. Verificamos su manejo y trazabilidad hasta el destino autorizado.</p>
+      <p class="nota-gestor"><b>ECO UP no recolecta ni transporta residuos.</b> Somos independientes de tu gestor, y por eso podemos auditarlo. Si buscas quién te los recoja, te ayudamos a evaluar y elegir uno autorizado.</p>
       <button type="button" class="btn btn-wa" data-encuesta data-linea="Auditoría a gestores de residuos"><svg class="ico"><use href="#wa"/></svg>Auditar a mi gestor</button>
       <figure class="foto"><img src="img/gestores-canecas.jpg" alt="Canecas metálicas apiladas en una bodega" width="1200" height="800" loading="lazy"></figure>
     </div>
@@ -635,10 +703,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="serif rv">Vamos hasta tu operación y capacitamos a tu gente.</h2>
     <div class="mosaico rv">
       <figure class="grande"><img src="img/equipo-asesoria.jpg" alt="Asesor de ECO UP explica un procedimiento a un trabajador en su lugar de trabajo" width="1200" height="900" loading="lazy"></figure>
-      <figure><img src="img/equipo-salon.jpg" alt="Capacitación de ECO UP a un equipo de trabajo en su establecimiento" width="1200" height="675" loading="lazy"></figure>
+      <figure><img src="img/equipo-consultorio.jpg" alt="Asesor de ECO UP revisa el extintor durante una capacitación con el personal" width="1200" height="900" loading="lazy"></figure>
       <figure><img src="img/equipo-estudio.jpg" alt="Asesor de ECO UP en una charla con un grupo, junto a un extintor" width="1200" height="900" loading="lazy"></figure>
-      <figure><img src="img/equipo-barberia.jpg" alt="Asesor de ECO UP muestra un documento durante una capacitación" width="1200" height="900" loading="lazy"></figure>
-      <figure><img src="img/equipo-unas.jpg" alt="Sesión de sensibilización de ECO UP con el personal de un establecimiento" width="1200" height="900" loading="lazy"></figure>
+      <figure><img src="img/equipo-veterinaria.jpg" alt="Asesor de ECO UP revisa documentos con el equipo de un establecimiento de salud" width="1200" height="900" loading="lazy"></figure>
     </div>
     <p class="pie-foto rv">Capacitación y sensibilización en sitio. Los rostros de los asistentes se difuminan para proteger su privacidad.</p>
   </div>
@@ -707,6 +774,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details>
         <summary>Ya le entrego mis residuos a un gestor. ¿Por qué auditarlo?</summary>
         <p>Porque tu responsabilidad ambiental no termina cuando entregas los residuos. Verificamos los permisos del gestor, cómo los maneja en sus instalaciones y la trazabilidad hasta el destino autorizado.</p>
+      </details>
+      <details>
+        <summary>¿ECO UP recolecta o transporta residuos?</summary>
+        <p>No. No recolectamos, transportamos ni disponemos residuos. Auditamos y evaluamos a los gestores que lo hacen, y te ayudamos a escoger uno autorizado. Al no ser gestores, revisamos su trabajo sin conflicto de interés.</p>
       </details>
       <details>
         <summary>¿Qué recibo al terminar el trabajo?</summary>
@@ -786,6 +857,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ICO = '<svg class="ico"><use href="#wa"/></svg>';
 
+  // Versión del encabezado según el anuncio (se calcula en el script que va justo después de la portada).
+  var V = window.ecoV || { id: "general" };
+
   // Eventos para Google Tag Manager (sin nombre ni empresa: no se envían datos personales).
   function evento(nombre, datos) {
     var d = { event: nombre };
@@ -828,7 +902,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     pos = 0; vista = "pregunta";
     pintar();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    evento("encuesta_abierta", { servicio: r.servicio });
+    evento("encuesta_abierta", { servicio: r.servicio, variante: V.id });
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -893,8 +967,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     r.nombre = $("#enc-nombre").value.trim();
     r.empresa = $("#enc-empresa").value.trim();
     var url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje());
+    // Primero el evento y después WhatsApp: en celular, al saltar a la app, el navegador puede cortar lo que venga después.
+    evento("lead_whatsapp", { tipo_empresa: r.tipo, tamano: r.tam, linea: r.linea, servicio: r.servicio, plazo: r.plazo, variante: V.id });
     window.open(url, "_blank", "noopener");
-    evento("lead_whatsapp", { tipo_empresa: r.tipo, tamano: r.tam, linea: r.linea, servicio: r.servicio, plazo: r.plazo });
     barra.style.width = "100%";
     cuenta.textContent = "Listo";
     atras.hidden = true;
@@ -930,7 +1005,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-encuesta]");
     if (!b) return;
-    abrir({ tipo: b.getAttribute("data-tipo"), linea: b.getAttribute("data-linea"), servicio: b.getAttribute("data-servicio"), plazo: b.getAttribute("data-plazo") });
+    abrir({ tipo: b.getAttribute("data-tipo"), linea: b.getAttribute("data-linea") || V.linea, servicio: b.getAttribute("data-servicio"), plazo: b.getAttribute("data-plazo") });
   });
 
   /* ---------- Portada: imágenes que cambian con el índice ---------- */
@@ -947,6 +1022,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     b.addEventListener("focus", function () { mostrar(i); girar(); });
     b.addEventListener("click", function () { $(b.getAttribute("data-ir")).scrollIntoView(); });
   });
+  if (V.foto) mostrar(V.foto);
   girar();
 
   /* ---------- Selector "¿Qué te preocupa hoy?" ---------- */
