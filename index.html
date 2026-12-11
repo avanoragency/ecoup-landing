@@ -414,7 +414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav aria-label="Secciones">
       <a href="#auditoria">Auditoría</a>
       <a href="#gestores">Gestores de residuos</a>
-      <a href="#circular">Economía circular</a>
+      <a href="economia-circular/">Economía circular</a>
       <a href="#sectores">Sectores</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -453,7 +453,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="indice" id="indice" aria-label="Líneas de servicio">
         <button type="button" class="on" data-ir="#auditoria"><span class="n">01</span><span class="t">Auditoría y cumplimiento ambiental</span><span class="f">→</span></button>
         <button type="button" data-ir="#gestores"><span class="n">02</span><span class="t">Auditoría a gestores de residuos</span><span class="f">→</span></button>
-        <button type="button" data-ir="#circular"><span class="n">03</span><span class="t">Economía circular y valorización</span><span class="f">→</span></button>
+        <button type="button" data-ir="economia-circular/"><span class="n">03</span><span class="t">Economía circular y valorización</span><span class="f">→</span></button>
       </div>
     </div>
   </div>
@@ -655,34 +655,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- LÍNEA 3 -->
+<!-- LÍNEA 3: resumen; el detalle está en economia-circular/ -->
 <section class="linea oscura" id="circular" data-linea="Economía circular y valorización">
-  <div class="ancho">
-    <span class="etiqueta rv">Donde lo ambiental se vuelve ahorro</span>
-    <p class="cita rv">Antes de pagar por el tratamiento o la disposición de un material, evaluamos si existe una alternativa técnica, legal y económicamente viable para su aprovechamiento.</p>
-  </div>
   <div class="ancho linea-g">
     <div class="rv">
       <div class="num">03</div>
       <h2 class="serif">Economía circular y valorización de recursos</h2>
-      <p class="promesa">Identificamos materiales, excedentes y subproductos que pueden convertirse en oportunidades de ahorro y aprovechamiento. Con una revisión técnica, materias primas y sustancias químicas reciben una segunda oportunidad en otro proceso productivo.</p>
-      <button type="button" class="btn btn-wa" data-encuesta data-linea="Economía circular y valorización"><svg class="ico"><use href="#wa"/></svg>Evaluar mis materiales</button>
-      <p style="margin:18px 0 0"><a href="economia-circular/" style="color:var(--claro)">Conoce más sobre economía circular →</a></p>
-      <figure class="foto"><img src="img/circular-material.jpg" alt="Material plástico triturado listo para reutilizarse" width="1200" height="800" loading="lazy"></figure>
+      <p class="promesa">Antes de pagar por tratar o disponer un material, evaluamos si se puede aprovechar de forma técnica, legal y económicamente viable. Excedentes, subproductos, materias primas y sustancias químicas pueden tener una segunda oportunidad en otro proceso productivo.</p>
+      <div class="acciones" style="margin-top:0">
+        <a class="btn btn-wa" href="economia-circular/" style="background:var(--claro);color:var(--tinta)">Ver economía circular →</a>
+        <button type="button" class="btn btn-wa" data-encuesta data-linea="Economía circular y valorización"><svg class="ico"><use href="#wa"/></svg>Evaluar mis materiales</button>
+      </div>
     </div>
-    <div class="tabla rv">
-      <div class="tabla-cab mono"><span>Servicio</span><span>Qué hacemos</span><span>Qué recibes</span><span></span></div>
-      <div class="fila"><strong>Diagnóstico de materiales y subproductos</strong><span class="alc">Identificamos excedentes, materiales fuera de especificación y corrientes residuales.</span><span class="ent"><i>Recibes</i>Inventario de oportunidades</span></div>
-      <div class="fila"><strong>Evaluación técnica de aprovechamiento</strong><span class="alc">Revisamos características, composición, riesgos, compatibilidad y posibles usos.</span><span class="ent"><i>Recibes</i>Concepto técnico preliminar</span></div>
-      <div class="fila"><strong>Análisis económico</strong><span class="alc">Comparamos costos de tratamiento, transporte, acondicionamiento y aprovechamiento.</span><span class="ent"><i>Recibes</i>Estimación de costos y beneficios</span></div>
-      <div class="fila"><strong>Identificación de posibles receptores</strong><span class="alc">Buscamos sectores o procesos que podrían utilizar el material.</span><span class="ent"><i>Recibes</i>Mapa de oportunidades</span></div>
-      <details class="mas">
-        <summary><span class="abrir">Ver 3 servicios más de esta línea</span><span class="cerrar">Ver menos</span></summary>
-        <div class="fila"><strong>Evaluación de simbiosis industrial</strong><span class="alc">Analizamos posibilidades de intercambio entre empresas.</span><span class="ent"><i>Recibes</i>Propuesta de conexión técnica</span></div>
-        <div class="fila"><strong>Plan de minimización</strong><span class="alc">Identificamos oportunidades para reducir pérdidas y desperdicios.</span><span class="ent"><i>Recibes</i>Plan de reducción</span></div>
-        <div class="fila"><strong>Acompañamiento a proyectos de valorización</strong><span class="alc">Apoyamos la evaluación, la documentación y el seguimiento del proyecto.</span><span class="ent"><i>Recibes</i>Informe de viabilidad y seguimiento</span></div>
-      </details>
-    </div>
+    <figure class="foto rv"><img src="img/circular-material.jpg" alt="Material plástico triturado listo para reutilizarse" width="1200" height="800" loading="lazy"></figure>
   </div>
 </section>
 
@@ -1021,7 +1006,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   items.forEach(function (b, i) {
     b.addEventListener("mouseenter", function () { mostrar(i); girar(); });
     b.addEventListener("focus", function () { mostrar(i); girar(); });
-    b.addEventListener("click", function () { $(b.getAttribute("data-ir")).scrollIntoView(); });
+    b.addEventListener("click", function () { var ir = b.getAttribute("data-ir"); if (ir.charAt(0) === "#") $(ir).scrollIntoView(); else location.href = ir; });
   });
   if (V.foto) mostrar(V.foto);
   girar();
@@ -1031,7 +1016,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     { linea: "Auditoría y cumplimiento ambiental", ir: "#auditoria", s: [["Diagnóstico ambiental integral", "Informe de diagnóstico y prioridades"], ["Evaluación de cumplimiento legal", "Matriz legal y evaluación de evidencias"]] },
     { linea: "Auditoría y cumplimiento ambiental", ir: "#auditoria", s: [["Auditoría interna ISO 14001", "Plan, listas de verificación e informe"], ["Preparación para certificación", "Informe de preparación y plan de cierre"]] },
     { linea: "Auditoría a gestores de residuos", ir: "#gestores", s: [["Auditoría documental a gestores", "Informe de verificación"], ["Auditoría de trazabilidad", "Informe de trazabilidad"]] },
-    { linea: "Economía circular y valorización", ir: "#circular", s: [["Diagnóstico de materiales y subproductos", "Inventario de oportunidades"], ["Análisis económico", "Estimación de costos y beneficios"]] }
+    { linea: "Economía circular y valorización", ir: "economia-circular/", s: [["Diagnóstico de materiales y subproductos", "Inventario de oportunidades"], ["Análisis económico", "Estimación de costos y beneficios"]] }
   ];
   var panel = $("#sel-panel");
   $$(".sel-op button").forEach(function (b) {
