@@ -438,7 +438,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="btn btn-s" href="#selector">¿Por dónde empiezo?</a>
       </div>
       <ul class="garantias">
-        <li>4 preguntas, menos de un minuto</li>
+        <li>Respuesta por WhatsApp</li>
         <li>Sin compromiso</li>
         <li>Te responde un asesor de ECO UP</li>
       </ul>
@@ -790,13 +790,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="ancho">
     <p class="mono">Empecemos</p>
     <h2 class="serif">Corrige hoy lo que mañana puede ser una sanción.</h2>
-    <p>Responde cuatro preguntas rápidas y te abrimos WhatsApp con tu mensaje listo, para que un asesor te oriente sobre la línea que más le conviene a tu operación.</p>
+    <p>Escríbenos por WhatsApp y un asesor te orienta sobre la línea que más le conviene a tu operación. También puedes llamarnos.</p>
     <div class="acciones">
       <button type="button" class="btn btn-wa btn-g late" data-encuesta><svg class="ico"><use href="#wa"/></svg>Revisar mi riesgo por WhatsApp</button>
       <a class="btn btn-s" id="llamar" href="tel:+573115095976">Llamar al 311 509 5976</a>
     </div>
     <ul class="garantias">
-      <li>4 preguntas, menos de un minuto</li>
+      <li>Respuesta por WhatsApp</li>
       <li>Sin compromiso</li>
       <li>Te responde un asesor de ECO UP</li>
     </ul>
@@ -813,11 +813,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <div class="fija" id="fija">
-  <span><b>¿Tu empresa está cumpliendo?</b> Revísalo en un minuto.</span>
-  <button type="button" class="btn btn-wa" data-encuesta><svg class="ico"><use href="#wa"/></svg>Revisar mi riesgo</button>
+  <span><b>¿Tu empresa está cumpliendo?</b> Pregúntale a un asesor.</span>
+  <button type="button" class="btn btn-wa" data-encuesta><svg class="ico"><use href="#wa"/></svg>Escríbenos</button>
 </div>
 <div class="barra-movil">
-  <button type="button" class="btn btn-wa" data-encuesta><svg class="ico"><use href="#wa"/></svg>Revisar mi riesgo por WhatsApp</button>
+  <button type="button" class="btn btn-wa" data-encuesta><svg class="ico"><use href="#wa"/></svg>Escríbenos por WhatsApp</button>
 </div>
 
 <!-- ENCUESTA PREVIA A WHATSAPP -->
@@ -988,10 +988,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     b.innerHTML = ICO;
     f.appendChild(b);
   });
+  // WhatsApp directo: un toque y se abre el chat con un saludo corto (sin encuesta previa).
+  function directo(d) {
+    var tema = d.servicio || d.linea || "";
+    var txt = "Hola, vengo de la página de ECO UP y quiero información" + (tema ? " sobre " + tema.toLowerCase() : "") + ".";
+    if (d.tipo) txt += " Somos " + d.tipo.toLowerCase() + ".";
+    if (d.plazo === "Es urgente") txt += " Es urgente.";
+    evento("lead_whatsapp", { tipo_empresa: d.tipo, linea: d.linea, servicio: d.servicio, plazo: d.plazo, variante: V.id, modo: "directo" });
+    window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-encuesta]");
     if (!b) return;
-    abrir({ tipo: b.getAttribute("data-tipo"), linea: b.getAttribute("data-linea") || V.linea, servicio: b.getAttribute("data-servicio"), plazo: b.getAttribute("data-plazo") });
+    directo({ tipo: b.getAttribute("data-tipo"), linea: b.getAttribute("data-linea") || V.linea, servicio: b.getAttribute("data-servicio"), plazo: b.getAttribute("data-plazo") });
   });
 
   /* ---------- Portada: imágenes que cambian con el índice ---------- */
