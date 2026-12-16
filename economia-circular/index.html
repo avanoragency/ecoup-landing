@@ -508,6 +508,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span>Corrientes residuales de tu proceso</span>
     </div>
     <p class="rv" style="max-width:760px;color:var(--gris);margin:28px 0 0">No todo se puede aprovechar. Por eso cada material pasa por una revisión técnica, legal y económica antes de recomendarte un camino.</p>
+    <div class="rv empezar" style="max-width:760px;margin:28px 0 0;padding:18px 20px;border-left:3px solid var(--bosque);background:var(--claro)">
+      <p style="margin:0 0 8px;font-weight:600;color:var(--tinta)">Para empezar solo necesitamos:</p>
+      <ul style="margin:0;padding-left:20px;line-height:1.6;color:var(--tinta)">
+        <li>Qué material te sobra (una foto ayuda).</li>
+        <li>Cuánto sale, aproximadamente, al mes.</li>
+        <li>Cuánto pagas hoy por tratarlo o disponerlo, si lo sabes.</li>
+      </ul>
+      <p style="margin:14px 0 0"><button type="button" class="btn btn-wa" data-encuesta data-linea="Economía circular y valorización"><svg class="ico"><use href="#wa"/></svg>Enviar estos datos por WhatsApp</button></p>
+    </div>
   </div>
 </section>
 
@@ -808,10 +817,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   // WhatsApp directo: un toque y se abre el chat con un saludo corto (sin encuesta previa).
   function directo(d) {
-    var tema = d.servicio || d.linea || "";
-    var txt = "Hola, vengo de la página de ECO UP y quiero información" + (tema ? " sobre " + tema.toLowerCase() : "") + ".";
+    // Mensaje guiado: la persona completa qué material le sobra y cuánto, para que el asesor arranque con datos.
+    var txt = "Hola, vengo de la página de economía circular de ECO UP.";
+    if (d.servicio) txt += " Me interesa: " + d.servicio.toLowerCase() + ".";
     if (d.tipo) txt += " Somos " + d.tipo.toLowerCase() + ".";
     if (d.plazo === "Es urgente") txt += " Es urgente.";
+    txt += "\nMaterial que nos sobra: \nCantidad aproximada al mes: ";
     evento("lead_whatsapp", { tipo_empresa: d.tipo, linea: d.linea, servicio: d.servicio, plazo: d.plazo, variante: V.id, modo: "directo" });
     window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
   }
